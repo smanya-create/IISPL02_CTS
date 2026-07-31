@@ -31,7 +31,8 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public void sortByChequeNumber() {
-	    	
+	    	Collections.sort(ChequeRepository.getChequeList());
+
 	       
 
 	    }
