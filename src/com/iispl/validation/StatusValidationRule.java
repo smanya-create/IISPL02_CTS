@@ -9,7 +9,7 @@ import com.iispl.model.Cheque;
 public class StatusValidationRule implements ValidationRule {
 
 	@Override
-	public void validate(Cheque cheque, List<Cheque> chequeList) throws InvalidChequeException {
+	public void validate(Cheque cheque) throws InvalidChequeException {
 		// TODO Auto-generated method stub
 		if(cheque.getStatus()==null) {
 			throw new InvalidChequeException(cheque.getChequeNumber()+"Cheque Status is Mandatory");
