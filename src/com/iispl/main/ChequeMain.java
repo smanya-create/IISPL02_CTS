@@ -1,6 +1,5 @@
 package com.iispl.main;
 
-import java.util.List;
 import java.util.Scanner;
 
 import com.iispl.model.Cheque;
@@ -47,8 +46,9 @@ public class ChequeMain {
             	 break;
             	 
              case 2:
+
             	 service.sortByChequeNumber(validatedChequeList);
-            	 
+
             	 break;
             	 
              case 3:
@@ -85,7 +85,7 @@ public class ChequeMain {
             	 break;
             	 
              default:
-            	 System.out.println("Invalid choice");
+            	 System.out.println("Invalid choice..!");
              }
 
         }while(choice!=9);
