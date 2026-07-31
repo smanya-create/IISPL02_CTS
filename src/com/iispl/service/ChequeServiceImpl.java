@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import com.iispl.exception.DuplicateChequeException;
 import com.iispl.exception.InvalidChequeException;
 import com.iispl.model.Cheque;
 import com.iispl.repository.ChequeRepository;
@@ -14,10 +15,15 @@ public class ChequeServiceImpl implements ChequeService{
 	 @Override
 	    public void addCheque(Cheque cheque) {
 		 try {
+			 for(Cheque chequeobj:ChequeRepository.getChequeList()) {
+				 if(chequeobj.getChequeNumber().equalsIgnoreCase(cheque.getChequeNumber())) {
+					 throw new DuplicateChequeException("ChequeNumber cannot be duplicate");
+				 }
+			 }
 			 ChequeValidator.validate(cheque, ChequeRepository.getChequeList());
 			 ChequeRepository.addCheque(cheque);
 		 }
-		 catch(InvalidChequeException e) {
+		 catch(InvalidChequeException|DuplicateChequeException e) {
 			 System.out.println(e.getMessage());
 		 }	       
 	    }
