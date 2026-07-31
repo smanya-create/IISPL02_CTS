@@ -10,7 +10,11 @@ public class ChequeDateValidationRule implements ValidationRule {
 
 	@Override
 	public void validate(Cheque cheque) throws InvalidChequeException {
-		// TODO Auto-generated method stub
+		
+		if(cheque.getChequeDate()==null)
+			throw new InvalidChequeException(cheque.getChequeNumber()+" -cheque date cannot be null");
+		if(cheque.getChequeDate().isAfter(LocalDate.now().plusMonths(1)))
+			throw new InvalidChequeException(cheque.getChequeNumber()+" -cheque date cannot be in future");
 	
 	}
 
