@@ -12,6 +12,8 @@ public class PresentedDateValidationRule implements ValidationRule {
 	public void validate(Cheque cheque, List<Cheque> chequeList) throws InvalidChequeException {
 		// TODO Auto-generated method stub
 		
+		
+		
 
 	}
 
