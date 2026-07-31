@@ -25,7 +25,7 @@ public class ChequeServiceImpl implements ChequeService{
 	    @Override
 	    public List<Cheque> getAllCheques() {
 
-	        return null;
+	        return ChequeRepository.getSampleCheques();
 
 	    }
 
