@@ -31,7 +31,7 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public void sortByChequeNumber(List<Cheque> chequeList) {
-	    	Collections.sort(ChequeRepository.getChequeList());
+	    	Collections.sort(chequeList);
 
 	       
 
@@ -40,7 +40,7 @@ public class ChequeServiceImpl implements ChequeService{
 	    @Override
 	    public void sortByAmountAscending(List<Cheque> chequeList) {
 
-	       Collections.sort(ChequeRepository.getChequeList(), (c1,c2)->
+	       Collections.sort(chequeList, (c1,c2)->
 	    	   c1.getChequeAmount().compareTo(c2.getChequeAmount())
 	       );
 
@@ -49,7 +49,7 @@ public class ChequeServiceImpl implements ChequeService{
 	    @Override
 	    public void sortByAmountDescending(List<Cheque> chequeList) {
 
-	    	Collections.sort(ChequeRepository.getChequeList(), (c1,c2)->
+	    	Collections.sort(chequeList, (c1,c2)->
 	    	   c2.getChequeAmount().compareTo(c1.getChequeAmount())
 	       );
 
@@ -81,7 +81,7 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public void sortByPriorityAndStatus(List<Cheque> chequeList) {
-	    	ChequeRepository.getChequeList().sort((c1,c2)->{
+	    	chequeList.sort((c1,c2)->{
 	    		
 	    		int priority=c1.getPriority().compareTo(c2.getPriority());
 	    		if(priority!=0) {
@@ -100,7 +100,7 @@ public class ChequeServiceImpl implements ChequeService{
 	    public List<Cheque> getHighValueCheques(List<Cheque> chequeList) {
             List<Cheque> highValueCheque=new ArrayList<>();
 	    	
-	    	for(Cheque cheque:ChequeRepository.getChequeList()) {
+	    	for(Cheque cheque:chequeList) {
 	    		if(cheque.getChequeAmount().compareTo(new BigDecimal("200000"))>0) {
 	    			highValueCheque.add(cheque);
 	    		}
