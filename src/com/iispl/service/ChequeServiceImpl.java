@@ -66,6 +66,16 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public void sortByPriorityAndStatus() {
+	    	ChequeRepository.getChequeList().sort((c1,c2)->{
+	    		
+	    		int priority=c1.getPriority().compareTo(c2.getPriority());
+	    		if(priority!=0) {
+	    			return priority;
+	    		}
+	    		
+	    		return c1.getStatus().compareTo(c2.getStatus());
+	    	});
+	    	
 
 	       
 
