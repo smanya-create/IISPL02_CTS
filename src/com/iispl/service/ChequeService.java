@@ -9,18 +9,18 @@ public interface ChequeService {
 	void addCheque(Cheque cheque);
 	List<Cheque> getAllCheques();
 
-    void sortByChequeNumber();
+    void sortByChequeNumber(List<Cheque> chequeList);
 
-    void sortByAmountAscending();
+    void sortByAmountAscending(List<Cheque> chequeList);
 
-    void sortByAmountDescending();
+    void sortByAmountDescending(List<Cheque> chequeList);
 
-    void sortByChequeDate();
+    void sortByChequeDate(List<Cheque> chequeList);
 
-    void sortByBankAndAmount();
+    void sortByBankAndAmount(List<Cheque> chequeList);
 
-    void sortByPriorityAndStatus();
+    void sortByPriorityAndStatus(List<Cheque> chequeList);
 
-    List<Cheque> getHighValueCheques();
+    List<Cheque> getHighValueCheques(List<Cheque> chequeList);
 
 }
