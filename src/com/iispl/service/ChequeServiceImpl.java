@@ -13,8 +13,13 @@ import com.iispl.validation.ChequeValidator;
 public class ChequeServiceImpl implements ChequeService{
 	 @Override
 	    public void addCheque(Cheque cheque) {
-
-	       
+		 try {
+			 ChequeValidator.validate(cheque, ChequeRepository.getChequeList());
+			 ChequeRepository.addCheque(cheque);
+		 }
+		 catch(InvalidChequeException e) {
+			 System.out.println(e.getMessage());
+		 }	       
 	    }
 
 	    @Override
@@ -75,6 +80,16 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public void sortByPriorityAndStatus() {
+	    	ChequeRepository.getChequeList().sort((c1,c2)->{
+	    		
+	    		int priority=c1.getPriority().compareTo(c2.getPriority());
+	    		if(priority!=0) {
+	    			return priority;
+	    		}
+	    		
+	    		return c1.getStatus().compareTo(c2.getStatus());
+	    	});
+	    	
 
 	       
 
@@ -82,9 +97,20 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public List<Cheque> getHighValueCheques() {
+            List<Cheque> highValueCheque=new ArrayList<>();
+	    	
+	    	for(Cheque cheque:ChequeRepository.getChequeList()) {
+	    		if(cheque.getChequeAmount().compareTo(new BigDecimal("200000"))>0) {
+	    			highValueCheque.add(cheque);
+	    		}
+	    	}
+	    	highValueCheque.sort((c1,c2)->
+	    		c2.getChequeAmount().compareTo(c1.getChequeAmount())
+	    	);
 
+	    	
 	      
-	        return null;
+	     return highValueCheque;
 
 	    }
 
