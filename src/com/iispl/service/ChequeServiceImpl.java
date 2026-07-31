@@ -13,8 +13,13 @@ import com.iispl.validation.ChequeValidator;
 public class ChequeServiceImpl implements ChequeService{
 	 @Override
 	    public void addCheque(Cheque cheque) {
-
-	       
+		 try {
+			 ChequeValidator.validate(cheque, ChequeRepository.getChequeList());
+			 ChequeRepository.addCheque(cheque);
+		 }
+		 catch(InvalidChequeException e) {
+			 System.out.println(e.getMessage());
+		 }	       
 	    }
 
 	    @Override
