@@ -10,6 +10,9 @@ public class PriorityValidationRule implements ValidationRule {
 	@Override
 	public void validate(Cheque cheque) throws InvalidChequeException {
 		// TODO Auto-generated method stub
+		if(cheque.getPriority() == null) {
+			throw new InvalidChequeException(cheque.getChequeNumber()+"Cheque Priority is Mandatory");
+		}
 		 
 	}
 	
