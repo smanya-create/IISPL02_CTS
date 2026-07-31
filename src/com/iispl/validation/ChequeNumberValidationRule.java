@@ -14,7 +14,7 @@ public class ChequeNumberValidationRule implements ValidationRule {
 			throw new InvalidChequeException(cheque.getChequeNumber()+"-Cheque Number Cannot be Null");
 		}
 		else if(!(cheque.getChequeNumber().startsWith("CHQ")&&cheque.getChequeNumber().length()<10)) {
-			throw new InvalidChequeException(cheque.getChequeNumber()+"-");
+			throw new InvalidChequeException(cheque.getChequeNumber()+"-Invalid Cheque Number");
 		}
 
 	}
