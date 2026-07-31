@@ -49,32 +49,33 @@ public class ChequeMain {
              case 2:
 
             	 service.sortByChequeNumber(validatedChequeList);
+            	 validatedChequeList.forEach(System.out::println);
 
             	 break;
             	 
              case 3:
             	 service.sortByAmountAscending(validatedChequeList);
-            	 ChequeRepository.getChequeList().forEach(System.out::println);
+            	 validatedChequeList.forEach(System.out::println);
             	 break;
             	 
              case 4:
             	 service.sortByAmountDescending(validatedChequeList);
-            	 ChequeRepository.getChequeList().forEach(System.out::println);
+            	 validatedChequeList.forEach(System.out::println);
             	 break;
             	 
              case 5:
             	 service.sortByChequeDate(validatedChequeList);
-            	 ChequeRepository.getChequeList().forEach(System.out::println);
+            	 validatedChequeList.forEach(System.out::println);
             	 break;
             	 
              case 6:
             	 service.sortByBankAndAmount(validatedChequeList);
-            	 ChequeRepository.getChequeList().forEach(System.out::println);            	
+            	 validatedChequeList.forEach(System.out::println);            	
             	 break;
             	 
              case 7:
             	 service.sortByPriorityAndStatus(validatedChequeList);
-            	 ChequeRepository.getChequeList().forEach(System.out::println);
+            	 validatedChequeList.forEach(System.out::println);
             	 break;
             	 
              case 8:
