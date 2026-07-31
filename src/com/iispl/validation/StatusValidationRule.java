@@ -12,10 +12,10 @@ public class StatusValidationRule implements ValidationRule {
 	public void validate(Cheque cheque, List<Cheque> chequeList) throws InvalidChequeException {
 		// TODO Auto-generated method stub
 		if(cheque.getStatus()==null) {
-			throw new InvalidChequeException("Cheque Status is Mandatory");
+			throw new InvalidChequeException(cheque.getChequeNumber()+"Cheque Status is Mandatory");
 		}
 		if(cheque.getStatus()==ChequeStatus.REJECTED) {
-			throw new InvalidChequeException("Cheque Status is REJECTED");
+			throw new InvalidChequeException(cheque.getChequeNumber()+"Cheque Status is REJECTED");
 		}
 		 
 
