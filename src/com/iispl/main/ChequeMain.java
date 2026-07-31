@@ -19,6 +19,7 @@ public class ChequeMain {
         for (Cheque cheque : ChequeRepository.getSampleCheques()) {
             service.addCheque(cheque);
         }
+        List<Cheque> validatedChequeList=ChequeRepository.getChequeList();
         
         int choice;
         
@@ -45,37 +46,38 @@ public class ChequeMain {
             	 break;
             	 
              case 2:
-            	 service.sortByChequeNumber();
-            	 ChequeRepository.getChequeList().forEach(System.out::println);
+
+            	 service.sortByChequeNumber(validatedChequeList);
+
             	 break;
             	 
              case 3:
-            	 service.sortByAmountAscending();
+            	 service.sortByAmountAscending(validatedChequeList);
             	 ChequeRepository.getChequeList().forEach(System.out::println);
             	 break;
             	 
              case 4:
-            	 service.sortByAmountDescending();
+            	 service.sortByAmountDescending(validatedChequeList);
             	 ChequeRepository.getChequeList().forEach(System.out::println);
             	 break;
             	 
              case 5:
-            	 service.sortByChequeDate();
+            	 service.sortByChequeDate(validatedChequeList);
             	 ChequeRepository.getChequeList().forEach(System.out::println);
             	 break;
             	 
              case 6:
-            	 service.sortByBankAndAmount();
+            	 service.sortByBankAndAmount(validatedChequeList);
             	 ChequeRepository.getChequeList().forEach(System.out::println);            	
             	 break;
             	 
              case 7:
-            	 service.sortByPriorityAndStatus();
+            	 service.sortByPriorityAndStatus(validatedChequeList);
             	 ChequeRepository.getChequeList().forEach(System.out::println);
             	 break;
             	 
              case 8:
-            	 service.getHighValueCheques().forEach(System.out::println);
+            	 service.getHighValueCheques(validatedChequeList).forEach(System.out::println);
             	 break;
             	 
              case 9:

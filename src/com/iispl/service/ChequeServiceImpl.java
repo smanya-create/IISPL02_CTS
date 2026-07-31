@@ -13,64 +13,105 @@ import com.iispl.validation.ChequeValidator;
 public class ChequeServiceImpl implements ChequeService{
 	 @Override
 	    public void addCheque(Cheque cheque) {
-
-	       
+		 try {
+			 ChequeValidator.validate(cheque, ChequeRepository.getChequeList());
+			 ChequeRepository.addCheque(cheque);
+		 }
+		 catch(InvalidChequeException e) {
+			 System.out.println(e.getMessage());
+		 }	       
 	    }
 
 	    @Override
 	    public List<Cheque> getAllCheques() {
 
-	        return null;
+	        return ChequeRepository.getSampleCheques();
 
 	    }
 
 	    @Override
-	    public void sortByChequeNumber() {
+	    public void sortByChequeNumber(List<Cheque> chequeList) {
+	    	Collections.sort(ChequeRepository.getChequeList());
 
 	       
 
 	    }
 
 	    @Override
-	    public void sortByAmountAscending() {
+	    public void sortByAmountAscending(List<Cheque> chequeList) {
 
-	       
-
-	    }
-
-	    @Override
-	    public void sortByAmountDescending() {
-
-	        
+	       Collections.sort(ChequeRepository.getChequeList(), (c1,c2)->
+	    	   c1.getChequeAmount().compareTo(c2.getChequeAmount())
+	       );
 
 	    }
 
 	    @Override
-	    public void sortByChequeDate() {
+	    public void sortByAmountDescending(List<Cheque> chequeList) {
 
-	        
+	    	Collections.sort(ChequeRepository.getChequeList(), (c1,c2)->
+	    	   c2.getChequeAmount().compareTo(c1.getChequeAmount())
+	       );
 
 	    }
 
 	    @Override
-	    public void sortByBankAndAmount() {
+	    public void sortByChequeDate(List<Cheque> chequeList) {
+	    
+	    	
+	    	Collections.sort(chequeList, (o1, o2) -> o1.getChequeDate().compareTo(o2.getChequeDate()));
 
+	    }
+
+	    @Override
+	    public void sortByBankAndAmount(List<Cheque> chequeList) {
+	    	
+	    	   Collections.sort(chequeList, (o1, o2) -> {
+	    	        int bankCompare = o1.getPresentingBank().compareTo(o2.getPresentingBank());
+
+	    	        if (bankCompare != 0) {
+	    	            return bankCompare;
+	    	        }
+
+	    	        return o1.getChequeAmount().compareTo(o2.getChequeAmount());
+	    	    });
 	      
 
 	    }
 
 	    @Override
-	    public void sortByPriorityAndStatus() {
+	    public void sortByPriorityAndStatus(List<Cheque> chequeList) {
+	    	ChequeRepository.getChequeList().sort((c1,c2)->{
+	    		
+	    		int priority=c1.getPriority().compareTo(c2.getPriority());
+	    		if(priority!=0) {
+	    			return priority;
+	    		}
+	    		
+	    		return c1.getStatus().compareTo(c2.getStatus());
+	    	});
+	    	
 
 	       
 
 	    }
 
 	    @Override
-	    public List<Cheque> getHighValueCheques() {
+	    public List<Cheque> getHighValueCheques(List<Cheque> chequeList) {
+            List<Cheque> highValueCheque=new ArrayList<>();
+	    	
+	    	for(Cheque cheque:ChequeRepository.getChequeList()) {
+	    		if(cheque.getChequeAmount().compareTo(new BigDecimal("200000"))>0) {
+	    			highValueCheque.add(cheque);
+	    		}
+	    	}
+	    	highValueCheque.sort((c1,c2)->
+	    		c2.getChequeAmount().compareTo(c1.getChequeAmount())
+	    	);
 
+	    	
 	      
-	        return null;
+	     return highValueCheque;
 
 	    }
 

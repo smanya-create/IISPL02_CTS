@@ -24,7 +24,7 @@ public class ChequeValidator {
 	            throws InvalidChequeException {
 
 	        for (ValidationRule rule : rules) {
-	            rule.validate(cheque, chequeList);
+	            rule.validate(cheque);
 	        }
 	    }
 	    
