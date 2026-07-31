@@ -26,7 +26,7 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public void sortByChequeNumber() {
-
+	    	
 	       
 
 	    }
@@ -47,14 +47,24 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public void sortByChequeDate() {
-
-	        
+	    
+	    	List<Cheque> chequeList =ChequeRepository.getChequeList();
+	    	Collections.sort(chequeList, (o1, o2) -> o1.getChequeDate().compareTo(o2.getChequeDate()));
 
 	    }
 
 	    @Override
 	    public void sortByBankAndAmount() {
+	    	List<Cheque> chequeList=ChequeRepository.getChequeList();
+	    	   Collections.sort(chequeList, (o1, o2) -> {
+	    	        int bankCompare = o1.getPresentingBank().compareTo(o2.getPresentingBank());
 
+	    	        if (bankCompare != 0) {
+	    	            return bankCompare;
+	    	        }
+
+	    	        return o1.getChequeAmount().compareTo(o2.getChequeAmount());
+	    	    });
 	      
 
 	    }
