@@ -8,7 +8,7 @@ import com.iispl.model.Cheque;
 public class ChequeNumberValidationRule implements ValidationRule {
 
 	@Override
-	public void validate(Cheque cheque, List<Cheque> chequeList) throws InvalidChequeException {
+	public void validate(Cheque cheque) throws InvalidChequeException {
 		// TODO Auto-generated method stub
 		
 
