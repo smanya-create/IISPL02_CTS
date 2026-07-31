@@ -83,9 +83,20 @@ public class ChequeServiceImpl implements ChequeService{
 
 	    @Override
 	    public List<Cheque> getHighValueCheques() {
+            List<Cheque> highValueCheque=new ArrayList<>();
+	    	
+	    	for(Cheque cheque:ChequeRepository.getChequeList()) {
+	    		if(cheque.getChequeAmount().compareTo(new BigDecimal("200000"))>0) {
+	    			highValueCheque.add(cheque);
+	    		}
+	    	}
+	    	highValueCheque.sort((c1,c2)->
+	    		c2.getChequeAmount().compareTo(c1.getChequeAmount())
+	    	);
+
 	    	
 	      
-	        return null;
+	     return highValueCheque;
 
 	    }
 
