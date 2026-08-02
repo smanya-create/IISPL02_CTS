@@ -20,7 +20,7 @@ public class ChequeValidator {
 	        rules.add(new StatusValidationRule());
 	    }
 
-	    public static void validate(Cheque cheque, List<Cheque> chequeList)
+	    public static void validate(Cheque cheque)
 	            throws InvalidChequeException {
 
 	        for (ValidationRule rule : rules) {

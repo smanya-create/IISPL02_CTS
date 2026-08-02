@@ -4,7 +4,7 @@ public class InvalidChequeException extends Exception{
 
 	
 		public InvalidChequeException(String message) {
-	        super(message);
+	        super("[INVALID] "+message);
 	    }
 	}
 
