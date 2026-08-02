@@ -12,11 +12,11 @@ public class ChequeAmountValidationRule implements ValidationRule {
 	public void validate(Cheque cheque) throws InvalidChequeException {
 		
 		if(cheque.getChequeAmount()==null)
-			throw new InvalidChequeException(cheque.getChequeNumber()+" -cheque amount cannot be null");
+			throw new InvalidChequeException(cheque.getChequeNumber()+" =cheque amount cannot be null");
 		if(cheque.getChequeAmount().equals(BigDecimal.ZERO))
-			throw new InvalidChequeException(cheque.getChequeNumber()+" -cheque amount cannot be zero");
+			throw new InvalidChequeException(cheque.getChequeNumber()+" =cheque amount cannot be zero");
 		if(cheque.getChequeAmount().compareTo(BigDecimal.ZERO)<0)
-			throw new InvalidChequeException(cheque.getChequeNumber()+" -cheque amount cannot be negative");
+			throw new InvalidChequeException(cheque.getChequeNumber()+" =cheque amount cannot be negative");
 	}
 
 }

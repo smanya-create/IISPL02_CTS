@@ -30,7 +30,7 @@ public class ChequeRepository {
                 ChequePriority.HIGH,
                 ChequeStatus.VALIDATED));
 
-        sampleCheques.add(new Cheque("CHQ1003", "Kiran Kumar", "ICICI",
+        sampleCheques.add(new Cheque("CHQ1002", "Kiran Kumar", "ICICI",
                 new java.math.BigDecimal("15000"),
                 java.time.LocalDate.of(2026, 7, 5),
                 java.time.LocalDate.of(2026, 7, 5),

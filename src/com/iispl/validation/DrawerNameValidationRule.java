@@ -11,7 +11,7 @@ public class DrawerNameValidationRule implements ValidationRule {
 	public void validate(Cheque cheque) throws InvalidChequeException {
 		// TODO Auto-generated method stub
 		if(cheque.getDrawerName()==null) {
-			throw new InvalidChequeException(cheque.getChequeNumber()+"-Drawer Name cannot be null ");
+			throw new InvalidChequeException(cheque.getChequeNumber()+"=Drawer Name cannot be null ");
 		}
 	}
 

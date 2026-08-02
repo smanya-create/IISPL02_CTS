@@ -17,10 +17,10 @@ public class ChequeServiceImpl implements ChequeService{
 		 try {
 			 for(Cheque chequeobj:ChequeRepository.getChequeList()) {
 				 if(chequeobj.getChequeNumber().equalsIgnoreCase(cheque.getChequeNumber())) {
-					 throw new DuplicateChequeException("ChequeNumber cannot be duplicate");
+					 throw new DuplicateChequeException(cheque.getChequeNumber()+"ChequeNumber cannot be duplicate");
 				 }
 			 }
-			 ChequeValidator.validate(cheque, ChequeRepository.getChequeList());
+			 ChequeValidator.validate(cheque);
 			 ChequeRepository.addCheque(cheque);
 		 }
 		 catch(InvalidChequeException|DuplicateChequeException e) {

@@ -12,9 +12,9 @@ public class ChequeDateValidationRule implements ValidationRule {
 	public void validate(Cheque cheque) throws InvalidChequeException {
 		
 		if(cheque.getChequeDate()==null)
-			throw new InvalidChequeException(cheque.getChequeNumber()+" -cheque date cannot be null");
+			throw new InvalidChequeException(cheque.getChequeNumber()+" =cheque date cannot be null");
 		if(cheque.getChequeDate().isAfter(LocalDate.now().plusMonths(1)))
-			throw new InvalidChequeException(cheque.getChequeNumber()+" -cheque date cannot be in future");
+			throw new InvalidChequeException(cheque.getChequeNumber()+" =cheque date cannot be in future");
 	
 	}
 

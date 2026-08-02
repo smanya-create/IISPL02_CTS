@@ -21,6 +21,7 @@ public class ChequeMain {
         ChequeStatistics statisticsService = new ChequeStatisticsImpl();
 
         // Load sample cheques through validation
+        System.out.println("Loading sample cheques...\n");
         for (Cheque cheque : ChequeRepository.getSampleCheques()) {
             service.addCheque(cheque);
         }
@@ -81,6 +82,7 @@ public class ChequeMain {
             	 break;
             	 
              case 10:System.out.println("ThankYou");
+             break;
             	 
              default:
             	 System.out.println("Invalid choice..!");
