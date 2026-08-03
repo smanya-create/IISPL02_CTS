@@ -94,7 +94,7 @@ public class ChequeMain {
             	 System.out.println("Invalid choice..!");
              }
 
-        }while(choice!=10);
+        }while(choice!=11);
 
         
 
