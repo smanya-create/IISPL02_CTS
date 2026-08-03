@@ -137,6 +137,28 @@ public class ChequeRepository {
                 ChequePriority.LOW,
                 ChequeStatus.RECEIVED,
                 ClearZone.LOCAL));
+        sampleCheques.add(new Cheque("CHQ1015", "Priya Krishnan", "HDFC",
+                new java.math.BigDecimal("95000"),
+                java.time.LocalDate.of(2026, 7, 25),
+                java.time.LocalDate.of(2026, 7, 26),
+                ChequePriority.LOW,
+                ChequeStatus.RECEIVED,
+                ClearZone.LOCAL));
+        
+        sampleCheques.add(new Cheque("CHQ1015", "Priya Krishnan", "HDFC",
+                new java.math.BigDecimal("95000"),
+                java.time.LocalDate.of(2026, 7, 25),
+                java.time.LocalDate.of(2026, 7, 26),
+                ChequePriority.LOW,
+                ChequeStatus.RECEIVED,
+                ClearZone.LOCAL));
+        sampleCheques.add(new Cheque("CHQ1015", "Priya Krishnan", "HDFC",
+                new java.math.BigDecimal("95000"),
+                java.time.LocalDate.of(2026, 7, 25),
+                java.time.LocalDate.of(2026, 7, 26),
+                ChequePriority.LOW,
+                ChequeStatus.RECEIVED,
+                ClearZone.LOCAL));
     }
 //method to retrieve sample cheques
     public static List<Cheque> getSampleCheques() {

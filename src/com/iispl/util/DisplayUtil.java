@@ -18,7 +18,8 @@ public class DisplayUtil {
 	        System.out.println("7. Sort by Priority and Status");
 	        System.out.println("8. Display High Value Cheques");
 	        System.out.println("9. Cheque Statistics");
-	        System.out.println("10. Exit");
+	        System.out.println("10. Sort by Clearing Zone and Amount");
+	        System.out.println("11. Exit");
 	        System.out.println("=========================================================");
 	        System.out.print("Enter your choice : ");
 	}

@@ -1,6 +1,6 @@
 package com.iispl.enums;
 
 public enum ClearZone {
-	LOCAL,OUTSTATION
+	LOCAL,OUTSTATION,METRO
 
 }
