@@ -132,6 +132,7 @@ public class Cheque implements Comparable<Cheque>{
 		// TODO Auto-generated method stub
 		return this.chequeNumber.compareTo(o.chequeNumber);
 	}
+	//String.format() formats the string
 	@Override
 	public String toString() {
 		return String.format(

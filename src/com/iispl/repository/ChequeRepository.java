@@ -13,7 +13,7 @@ public class ChequeRepository {
 
     // Stores only validated cheques
     private static List<Cheque> chequeList = new ArrayList<>();
-
+//cheques will be loaded during the class loading itself
     static {
 
         sampleCheques.add(new Cheque("CHQ1001", "Rahul Sharma", "SBI",
@@ -122,15 +122,15 @@ public class ChequeRepository {
                 ChequePriority.LOW,
                 ChequeStatus.RECEIVED));
     }
-
+//method to retrieve sample cheques
     public static List<Cheque> getSampleCheques() {
         return sampleCheques;
     }
-
+//method to retrieve validated cheques only
     public static List<Cheque> getChequeList() {
         return chequeList;
     }
-
+//method to add the validated cheques into the list
     public static void addCheque(Cheque cheque) {
         chequeList.add(cheque);
     }

@@ -25,12 +25,13 @@ public class ChequeMain {
         for (Cheque cheque : ChequeRepository.getSampleCheques()) {
             service.addCheque(cheque);
         }
+        //list having the validated cheques
         List<Cheque> validatedChequeList=ChequeRepository.getChequeList();
         
         int choice;
         
         do {
-        	
+        	//displays the menu
         	DisplayUtil.displayMenu();
              
              choice = sc.nextInt();

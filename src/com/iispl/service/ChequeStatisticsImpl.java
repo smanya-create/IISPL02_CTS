@@ -7,7 +7,7 @@ import com.iispl.model.Cheque;
 import com.iispl.repository.ChequeRepository;
 
 public class ChequeStatisticsImpl implements ChequeStatistics {
-
+//returns the overall cheque status
 	@Override
 	public void displayStatistics(List<Cheque> cheques) {
 		// TODO Auto-generated method stub
