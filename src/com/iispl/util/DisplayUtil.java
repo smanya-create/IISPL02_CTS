@@ -26,15 +26,15 @@ public class DisplayUtil {
 	public static void displayCheques(List<Cheque> cheques) {
 
 	    System.out.println();
-	    System.out.println("==============================================================================================================================");
+	    System.out.println("================================================================================================================================================");
 
-	    System.out.printf("%-12s %-20s %-18s %-12s %-15s %-17s %-10s %-20s%n",
-	            "Cheque No","Drawer Name","Bank","Amount","Cheque Date","Presented Date","Priority","Status");
-	    System.out.println("==============================================================================================================================");
+	    System.out.printf("%-12s %-20s %-18s %-12s %-15s %-17s %-10s %-20s %-20s%n",
+	            "Cheque No","Drawer Name","Bank","Amount","Cheque Date","Presented Date","Priority","Status","Clearing Zone");
+	    System.out.println("================================================================================================================================================");
 	    for (Cheque cheque : cheques) {
 	        System.out.println(cheque);
 	    }
-	    System.out.println("==============================================================================================================================");
+	    System.out.println("================================================================================================================================================");
 	    System.out.println("Total Cheques : " + cheques.size());
 	}
 		

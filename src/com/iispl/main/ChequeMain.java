@@ -83,6 +83,9 @@ public class ChequeMain {
             	 break;
             	 
              case 10:
+            	 service.sortByClearingZoneAndAmount(validatedChequeList);
+            	 DisplayUtil.displayCheques(validatedChequeList);
+            	 break;
             	 
              case 11:System.out.println("ThankYou");
              break;
