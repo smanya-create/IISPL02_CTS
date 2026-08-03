@@ -121,5 +121,20 @@ public class ChequeServiceImpl implements ChequeService{
 	     return highValueCheque;
 
 	    }
+		@Override
+		public void sortByClearingZoneAndAmount(List<Cheque> chequeList) {
+			
+			 chequeList.sort((c1, c2) -> {
+
+			        int zone = c1.getClearZone().compareTo(c2.getClearZone());
+
+			        if (zone != 0) {
+			            return zone;
+			        }
+
+			        return c2.getChequeAmount().compareTo(c1.getChequeAmount());
+			    });
+			
+		}
 
 }
