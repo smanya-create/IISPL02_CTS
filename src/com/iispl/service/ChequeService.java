@@ -20,6 +20,8 @@ public interface ChequeService {
     void sortByBankAndAmount(List<Cheque> chequeList);
 
     void sortByPriorityAndStatus(List<Cheque> chequeList);
+     
+    void sortByClearingZoneAndAmount(List<Cheque> chequeList);
 
     List<Cheque> getHighValueCheques(List<Cheque> chequeList);
 
