@@ -95,15 +95,15 @@ public class ChequeRepository {
                 java.time.LocalDate.of(2026, 7, 19),
                ChequePriority.HIGH,
                 ChequeStatus.RECEIVED,
-                ClearZone.LOCAL));
+                ClearZone.METRO));
 
         sampleCheques.add(new Cheque("CHQ1011", "Vikas Rao", "Canara Bank",
-                new java.math.BigDecimal("85000"),
+                new java.math.BigDecimal("220000"),
                 java.time.LocalDate.of(2026, 7, 20),
                 java.time.LocalDate.of(2026, 7, 20),
                ChequePriority.NORMAL,
                 ChequeStatus.ACCEPTED,
-                ClearZone.OUTSTATION));
+                ClearZone.METRO));
 
         // Invalid cheque (amount = 0)
         sampleCheques.add(new Cheque("CHQ1012", "Deepa Nair", "Federal Bank",
@@ -112,7 +112,7 @@ public class ChequeRepository {
                 java.time.LocalDate.of(2026, 7, 22),
                 ChequePriority.LOW,
                 ChequeStatus.REJECTED,
-                ClearZone.LOCAL));
+                ClearZone.METRO));
 
         sampleCheques.add(new Cheque("CHQ1013", "Asha Thomas", "SBI",
                 new java.math.BigDecimal("275000"),
@@ -137,6 +137,7 @@ public class ChequeRepository {
                 ChequePriority.LOW,
                 ChequeStatus.RECEIVED,
                 ClearZone.LOCAL));
+    
     }
 //method to retrieve sample cheques
     public static List<Cheque> getSampleCheques() {

@@ -82,7 +82,12 @@ public class ChequeMain {
             	 statisticsService.displayStatistics(validatedChequeList);
             	 break;
             	 
-             case 10:System.out.println("ThankYou");
+             case 10:
+            	 service.sortByClearingZoneAndAmount(validatedChequeList);
+            	 DisplayUtil.displayCheques(validatedChequeList);
+            	 break;
+            	 
+             case 11:System.out.println("ThankYou");
              break;
             	 
              default:

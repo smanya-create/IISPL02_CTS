@@ -18,22 +18,23 @@ public class DisplayUtil {
 	        System.out.println("7. Sort by Priority and Status");
 	        System.out.println("8. Display High Value Cheques");
 	        System.out.println("9. Cheque Statistics");
-	        System.out.println("10. Exit");
+	        System.out.println("10. Sort by Clearing Zone and Amount");
+	        System.out.println("11. Exit");
 	        System.out.println("=========================================================");
 	        System.out.print("Enter your choice : ");
 	}
 	public static void displayCheques(List<Cheque> cheques) {
 
 	    System.out.println();
-	    System.out.println("==============================================================================================================================");
+	    System.out.println("================================================================================================================================================");
 
-	    System.out.printf("%-12s %-20s %-18s %-12s %-15s %-17s %-10s %-20s%n",
-	            "Cheque No","Drawer Name","Bank","Amount","Cheque Date","Presented Date","Priority","Status");
-	    System.out.println("==============================================================================================================================");
+	    System.out.printf("%-12s %-20s %-18s %-12s %-15s %-17s %-10s %-20s %-20s%n",
+	            "Cheque No","Drawer Name","Bank","Amount","Cheque Date","Presented Date","Priority","Status","Clearing Zone");
+	    System.out.println("================================================================================================================================================");
 	    for (Cheque cheque : cheques) {
 	        System.out.println(cheque);
 	    }
-	    System.out.println("==============================================================================================================================");
+	    System.out.println("================================================================================================================================================");
 	    System.out.println("Total Cheques : " + cheques.size());
 	}
 		
