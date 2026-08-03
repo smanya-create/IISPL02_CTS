@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import com.iispl.enums.ChequePriority;
 import com.iispl.enums.ChequeStatus;
+import com.iispl.enums.ClearZone;
 
 
 
@@ -17,10 +18,11 @@ public class Cheque implements Comparable<Cheque>{
     private LocalDate presentedDate;
     private ChequePriority priority;
     private ChequeStatus status;
+    private ClearZone clearZone;
 
     
 	public Cheque(String chequeNumber, String drawerName, String presentingBank, BigDecimal chequeAmount,
-			LocalDate chequeDate, LocalDate presentedDate, ChequePriority priority, ChequeStatus status) {
+			LocalDate chequeDate, LocalDate presentedDate, ChequePriority priority, ChequeStatus status, ClearZone clearZone) {
 		this.chequeNumber = chequeNumber;
 		this.drawerName = drawerName;
 		this.presentingBank = presentingBank;
@@ -29,6 +31,7 @@ public class Cheque implements Comparable<Cheque>{
 		this.presentedDate = presentedDate;
 		this.priority = priority;
 		this.status = status;
+		this.clearZone = clearZone;
 	}
 	
 
@@ -126,6 +129,19 @@ public class Cheque implements Comparable<Cheque>{
 	public void setStatus(ChequeStatus status) {
 		this.status = status;
 	}
+	
+
+	public ClearZone getClearZone() {
+		return clearZone;
+	}
+
+
+
+	public void setClearZone(ClearZone clearZone) {
+		this.clearZone = clearZone;
+	}
+
+
 
 	@Override
 	public int compareTo(Cheque o) {
@@ -136,7 +152,7 @@ public class Cheque implements Comparable<Cheque>{
 	@Override
 	public String toString() {
 		return String.format(
-	            "%-12s %-20s %-18s %-12s %-15s %-17s %-10s %-20s",
+	            "%-12s %-20s %-18s %-12s %-15s %-17s %-10s %-20s %-15s",
 	            chequeNumber,
 	            drawerName,
 	            presentingBank,
@@ -144,7 +160,8 @@ public class Cheque implements Comparable<Cheque>{
 	            chequeDate,
 	            presentedDate,
 	            priority,
-	            status);
+	            status,
+	            clearZone );
 	}
 
 }
