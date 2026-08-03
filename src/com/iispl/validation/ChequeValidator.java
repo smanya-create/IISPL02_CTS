@@ -8,7 +8,7 @@ import com.iispl.model.Cheque;
 
 public class ChequeValidator {
 	 private static List<ValidationRule> rules = new ArrayList<>();
-
+//different rules are added to the list
 	    static {
 	        rules.add(new ChequeNumberValidationRule());
 	        rules.add(new DrawerNameValidationRule());
@@ -19,7 +19,7 @@ public class ChequeValidator {
 	        rules.add(new PriorityValidationRule());
 	        rules.add(new StatusValidationRule());
 	    }
-
+//cheque goes through each validation
 	    public static void validate(Cheque cheque)
 	            throws InvalidChequeException {
 

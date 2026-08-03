@@ -3,7 +3,7 @@ package com.iispl.util;
 import java.util.List;
 
 import com.iispl.model.Cheque;
-
+//class assigned to display the menu and cheques in a formatted manner
 public class DisplayUtil {
 	public static void displayMenu() {
 		 System.out.println("=========================================================");

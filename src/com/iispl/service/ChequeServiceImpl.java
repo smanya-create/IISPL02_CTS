@@ -12,6 +12,7 @@ import com.iispl.repository.ChequeRepository;
 import com.iispl.validation.ChequeValidator;
 
 public class ChequeServiceImpl implements ChequeService{
+	//method to add cheques after validating
 	 @Override
 	    public void addCheque(Cheque cheque) {
 		 try {
@@ -27,14 +28,14 @@ public class ChequeServiceImpl implements ChequeService{
 			 System.out.println(e.getMessage());
 		 }	       
 	    }
-
+//returns all the cheques
 	    @Override
 	    public List<Cheque> getAllCheques() {
 
 	        return ChequeRepository.getSampleCheques();
 
 	    }
-
+//sorts cheques by cheque number
 	    @Override
 	    public void sortByChequeNumber(List<Cheque> chequeList) {
 	    	Collections.sort(chequeList);
@@ -42,7 +43,7 @@ public class ChequeServiceImpl implements ChequeService{
 	       
 
 	    }
-
+	  //sorts cheques by cheque amount ascending
 	    @Override
 	    public void sortByAmountAscending(List<Cheque> chequeList) {
 
@@ -51,7 +52,7 @@ public class ChequeServiceImpl implements ChequeService{
 	       );
 
 	    }
-
+	  //sorts cheques by cheque amount descending
 	    @Override
 	    public void sortByAmountDescending(List<Cheque> chequeList) {
 
@@ -60,7 +61,7 @@ public class ChequeServiceImpl implements ChequeService{
 	       );
 
 	    }
-
+	  //sorts cheques by cheque date 
 	    @Override
 	    public void sortByChequeDate(List<Cheque> chequeList) {
 	    
@@ -68,7 +69,7 @@ public class ChequeServiceImpl implements ChequeService{
 	    	Collections.sort(chequeList, (o1, o2) -> o1.getChequeDate().compareTo(o2.getChequeDate()));
 
 	    }
-
+	  //sorts cheques by bank and amount
 	    @Override
 	    public void sortByBankAndAmount(List<Cheque> chequeList) {
 	    	
@@ -84,7 +85,7 @@ public class ChequeServiceImpl implements ChequeService{
 	      
 
 	    }
-
+	    //sorts cheques by priority and status
 	    @Override
 	    public void sortByPriorityAndStatus(List<Cheque> chequeList) {
 	    	chequeList.sort((c1,c2)->{
@@ -101,7 +102,7 @@ public class ChequeServiceImpl implements ChequeService{
 	       
 
 	    }
-
+//gets high value cheques
 	    @Override
 	    public List<Cheque> getHighValueCheques(List<Cheque> chequeList) {
             List<Cheque> highValueCheque=new ArrayList<>();
